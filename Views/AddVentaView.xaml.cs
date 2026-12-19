@@ -4,6 +4,8 @@ using Sachiel.ViewModels;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
 
 namespace Sachiel.Views
 {
@@ -18,25 +20,40 @@ namespace Sachiel.Views
         public AddVentaView(VentaService ventaService, ProductoService productoService)
         {
             InitializeComponent();
+            SetScreenLocation();
+            CommandBindings.Add(new CommandBinding(ApplicationCommands.Save, SaveCommand_Executed));
             _ventaService = ventaService; _productoService = productoService;
             LoadInitialData();
         }
 
+        private void SetScreenLocation()
+        {
+            var screen = SystemParameters.WorkArea;
+
+            Width = screen.Width * 0.3846; Height = screen.Height;
+            Left = screen.Left + screen.Width - Width; Top = screen.Top;
+        }
+
         private void LoadInitialData()
         {
-            dpDate.SelectedDate = DateTime.Today;
+            dpDate.SelectedDate = App.Settings.LastDate?.ToDateTime(TimeOnly.MinValue) ?? DateTime.Today;
             cbLocal.ItemsSource = Enum.GetValues<Local>();
+            cbLocal.SelectedItem = App.Settings.LastLocal;
             cbPago.ItemsSource = Enum.GetValues<Metodo>();
             txtDescuento.Text = "0";
             nudCantidad.Value = 1;
 
             _productosDisponibles = new ObservableCollection<Producto>(_productoService.GetProductos());
             cbProducto.ItemsSource = _productosDisponibles;
-            cbProducto.DisplayMemberPath = "Nombre";
-
             dgProductos.ItemsSource = _productosVenta;
             SetCartEmpty();
         }
+        private void AddVentaView_Loaded(object sender, RoutedEventArgs e) 
+        {
+            cbPago.Focus();
+            Keyboard.Focus(cbPago);
+        }
+
 
         private void SetCartEmpty(bool empty = true)
         {
@@ -163,6 +180,8 @@ namespace Sachiel.Views
             return true;
         }
 
+
+        private void SaveCommand_Executed(object sender, ExecutedRoutedEventArgs e) { btnGuardar_Click(sender, e); }
         private void btnGuardar_Click(object sender, RoutedEventArgs e)
         {
             if (!Validate()) return;
@@ -179,8 +198,12 @@ namespace Sachiel.Views
             };
 
             bool added = _ventaService.AddVenta(venta, _productosVenta);
-            if (!added)
-            {
+            if (added) {
+                App.Settings.LastDate = venta.Fecha;
+                App.Settings.LastLocal = venta.Local;
+
+                App.Settings.Save();
+            } else {
                 MessageBox.Show("No se pudo registrar la venta", "Guardar venta", MessageBoxButton.OK, MessageBoxImage.Error); return;
             }
             Close();

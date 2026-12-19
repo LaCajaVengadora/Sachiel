@@ -56,8 +56,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Database\Backups\" />
     <Folder Include="Config\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="todo.user" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Database\Sachiel.db">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

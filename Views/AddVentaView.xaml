@@ -6,11 +6,17 @@
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         xmlns:local="clr-namespace:Sachiel"
         mc:Ignorable="d"
-        WindowStartupLocation="CenterScreen"
+        WindowStartupLocation="Manual"
+        Loaded="AddVentaView_Loaded"
         FontSize="16"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         Title="Agregar venta" Height="680" Width="700">
+
+    <Window.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control"
+                 Command="{x:Static ApplicationCommands.Save}"/>
+    </Window.InputBindings>
 
     <Grid Margin="15,15,15,15">
         
@@ -103,9 +109,9 @@
                         <DataGrid.Columns>
 
                             <DataGridTextColumn Header="Nombre" Binding="{Binding Producto.Nombre}" Width="*"/>
-                            <DataGridTextColumn Header="Cantidad" Binding="{Binding Cantidad}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Precio Unitario" Binding="{Binding Producto.Precio}" Width="150"/>
-                            <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal}" Width="150"/>
+                            <DataGridTextColumn Header="Cant" Binding="{Binding Cantidad}" Width="60" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Precio unit." Binding="{Binding Producto.Precio}" Width="100"/>
+                            <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal}" Width="100"/>
 
                         </DataGrid.Columns>
                 

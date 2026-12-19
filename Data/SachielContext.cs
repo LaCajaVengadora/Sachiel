@@ -14,6 +14,8 @@ namespace Sachiel.Data
             string databaseDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Database");
             Directory.CreateDirectory(databaseDirectory);
             string dbPath = Path.Combine(databaseDirectory, "Sachiel.db");
+            System.Diagnostics.Debug.WriteLine($"DB PATH: {dbPath}");
+            System.Diagnostics.Debug.WriteLine($"DB EXISTS: {File.Exists(dbPath)}");
             optionsBuilder.UseSqlite($"Data Source={dbPath}");
         }
     }
